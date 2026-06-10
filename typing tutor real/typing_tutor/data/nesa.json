@@ -1,0 +1,30 @@
+{
+  "Identify": {
+    "definition": "Recognise and name.",
+    "exemplar": "Identify the key components of a software development lifecycle including planning, design, implementation, testing and maintenance."
+  },
+  "Define": {
+    "definition": "State meaning and essential qualities.",
+    "exemplar": "Define the term encapsulation as the practice of bundling data and methods that operate on that data within a single class, restricting direct access from outside."
+  },
+  "Describe": {
+    "definition": "Provide characteristics and features.",
+    "exemplar": "Describe the role of a constructor in object-oriented programming, explaining how it initialises the attributes of a new object when it is created."
+  },
+  "Explain": {
+    "definition": "Relate cause and effect, make relationships between things evident.",
+    "exemplar": "Explain how inheritance allows a subclass to acquire the attributes and methods of a parent class, reducing code duplication and improving maintainability."
+  },
+  "Analyse": {
+    "definition": "Identify components and the relationship between them, draw out and relate implications.",
+    "exemplar": "Analyse the security risks associated with storing plaintext passwords in a database and discuss how hashing algorithms such as bcrypt mitigate these risks."
+  },
+  "Justify": {
+    "definition": "Support an argument or conclusion.",
+    "exemplar": "Justify the use of an agile development approach for this project by explaining how iterative development and regular client feedback lead to a better final product."
+  },
+  "Evaluate": {
+    "definition": "Make a judgement based on criteria and evidence.",
+    "exemplar": "Evaluate the effectiveness of the implemented sorting algorithm by comparing its time complexity and accuracy against alternative approaches considered during planning."
+  }
+}

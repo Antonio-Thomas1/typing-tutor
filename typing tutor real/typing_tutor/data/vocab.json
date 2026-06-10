@@ -1,0 +1,26 @@
+{
+  "Programming Fundamentals": [
+    "variable", "function", "loop", "condition", "iteration",
+    "boolean", "integer", "string", "array", "algorithm"
+  ],
+  "Object-Oriented Programming": [
+    "class", "object", "inheritance", "polymorphism", "encapsulation",
+    "abstraction", "method", "attribute", "constructor", "instance"
+  ],
+  "Programming Mechatronics": [
+    "sensor", "actuator", "microcontroller", "input", "output",
+    "analog", "digital", "circuit", "voltage", "firmware"
+  ],
+  "Secure Software Architecture": [
+    "encryption", "authentication", "firewall", "vulnerability", "hashing",
+    "protocol", "certificate", "token", "authorisation", "cryptography"
+  ],
+  "Programming for the Web": [
+    "HTML", "CSS", "JavaScript", "API", "backend",
+    "frontend", "database", "server", "request", "response"
+  ],
+  "Software Automation": [
+    "script", "pipeline", "trigger", "scheduler", "workflow",
+    "deployment", "testing", "integration", "build", "repository"
+  ]
+}

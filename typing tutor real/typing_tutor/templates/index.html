@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Tutor</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <h1 class="logo">Typing Tutor</h1>
+        <p class="tagline">The only typing trainer you'll need to build your vocab and help get you faster</p>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" onclick="showScreen('practice')">Practice</button>
+        <button class="nav-btn" onclick="showScreen('levels')">Levels</button>
+        <button class="nav-btn" onclick="showScreen('admin')">Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- PRACTICE SCREEN -->
+    <div id="screen-practice" class="screen active">
+      <div class="screen-header">
+        <h2 id="level-title">Select a level to begin</h2>
+        <p id="level-desc" class="screen-sub">Choose from the Levels tab above.</p>
+      </div>
+
+      <div id="exercise-area" class="exercise-area hidden">
+        <div class="target-box">
+          <div id="target-display" class="target-text"></div>
+        </div>
+        <textarea id="user-input" class="type-input" placeholder="Start typing here..." spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        <div class="stats-row">
+          <div class="stat-card"><span class="stat-label">WPM</span><span class="stat-value" id="live-wpm">0</span></div>
+          <div class="stat-card"><span class="stat-label">Accuracy</span><span class="stat-value" id="live-accuracy">100%</span></div>
+          <div class="stat-card"><span class="stat-label">Level</span><span class="stat-value" id="live-level">—</span></div>
+        </div>
+        <div class="progress-bar-wrap"><div id="progress-bar" class="progress-bar"></div></div>
+      </div>
+
+      <div id="result-area" class="result-area hidden">
+        <h2 id="result-title">Exercise complete!</h2>
+        <div class="result-stats">
+          <div class="result-stat"><span class="result-label">Words per minute</span><span class="result-number" id="result-wpm">0</span></div>
+          <div class="result-stat"><span class="result-label">Accuracy</span><span class="result-number" id="result-accuracy">0%</span></div>
+        </div>
+        <p id="result-message" class="result-message"></p>
+        <div class="result-btns">
+          <button class="btn btn-primary" id="next-btn" onclick="nextExercise()">Next exercise</button>
+          <button class="btn" onclick="retryExercise()">Retry</button>
+        </div>
+      </div>
+
+      <div id="start-area" class="start-area">
+        <p class="start-hint">No level selected yet.</p>
+        <button class="btn btn-primary" onclick="showScreen('levels')">Choose a level</button>
+      </div>
+    </div>
+
+    <!-- LEVELS SCREEN -->
+    <div id="screen-levels" class="screen">
+      <div class="screen-header">
+        <h2>Select a level</h2>
+        <p class="screen-sub">Progress from beginner to advanced</p>
+      </div>
+      <div class="level-grid">
+        {% for num, config in levels.items() %}
+        <div class="level-card" onclick="selectLevel({{ num }})">
+          <div class="level-number">L{{ num }}</div>
+          <div class="level-info">
+            <div class="level-name">{{ config.name }}</div>
+            <div class="level-desc">{{ config.description }}</div>
+          </div>
+          <div class="level-arrow">›</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ADMIN SCREEN -->
+    <div id="screen-admin" class="screen">
+      <div class="screen-header">
+        <h2>Admin — vocabulary manager</h2>
+        <p class="screen-sub">Add vocabulary terms to the data file</p>
+      </div>
+      <div class="admin-form">
+        <div class="form-group">
+          <label class="form-label">Topic</label>
+          <select id="admin-topic" class="form-select">
+            <option value="Programming Fundamentals">Programming Fundamentals</option>
+            <option value="Object-Oriented Programming">Object-Oriented Programming</option>
+            <option value="Programming Mechatronics">Programming Mechatronics</option>
+            <option value="Secure Software Architecture">Secure Software Architecture</option>
+            <option value="Programming for the Web">Programming for the Web</option>
+            <option value="Software Automation">Software Automation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">New vocabulary term</label>
+          <input type="text" id="admin-term" class="form-input" placeholder="Enter term here...">
+        </div>
+        <button class="btn btn-primary" onclick="addVocab()">Save to file</button>
+        <span id="admin-message" class="admin-message"></span>
+      </div>
+      <div class="vocab-list-wrap">
+        <h3 class="vocab-list-title">Current vocabulary</h3>
+        <div id="vocab-list" class="vocab-list"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
